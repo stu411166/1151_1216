@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f4f1e8">
+  <title>Daily Field Notes</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="回到首頁">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span>FIELD NOTES</span>
+    </a>
+    <nav class="nav" aria-label="主要導覽">
+      <button class="nav-link is-active" type="button" data-filter="all">全部</button>
+      <button class="nav-link" type="button" data-filter="today">今日</button>
+      <button class="nav-link" type="button" data-filter="saved">已收藏</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="date-label" id="current-date"></p>
+      <h1 id="page-title">Daily Field Notes</h1>
+      <p class="subtitle">記錄當下，也留下一點餘韻。</p>
+
+      <form class="composer" id="note-form">
+        <label class="sr-only" for="note-input">寫下今天的想法</label>
+        <textarea id="note-input" maxlength="180" rows="3" placeholder="今天發生了什麼？" required></textarea>
+        <div class="composer-footer">
+          <span id="character-count">0 / 180</span>
+          <button class="add-button" type="submit">新增紀錄</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="notes-section" aria-labelledby="notes-heading">
+      <div class="section-heading">
+        <h2 id="notes-heading">最近紀錄</h2>
+        <span id="note-count">3 筆</span>
+      </div>
+      <div class="notes-grid" id="notes-grid"></div>
+    </section>
+  </main>
+
+  <template id="note-template">
+    <article class="note-card">
+      <div class="note-meta">
+        <time></time>
+        <button class="save-button" type="button" aria-label="收藏紀錄">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8z"></path>
+          </svg>
+        </button>
+      </div>
+      <p class="note-text"></p>
+    </article>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
